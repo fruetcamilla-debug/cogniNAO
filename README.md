@@ -126,7 +126,7 @@ Ogni risposta produce una riga di telemetria con il valore da 1 a 5. Le etichett
 
 ## Pannello del terapeuta
 
-Accessibile dalla barra in basso con il PIN. L'area ricercatore si apre tenendo premuto il cronometro per 2 secondi, poi chiede il PIN. Per cancellare tutti i dati serve anche una parola di sicurezza; prima della cancellazione viene scaricato un backup.
+Accessibile dalla barra in basso con il PIN. "Concludi sessione" ha un codice a 4 cifre separato, che può usare anche il bambino per chiudere la sessione da solo (e far partire l'invio dei risultati); Risultati, area ricercatore e "Sblocca Aiuta NAO" restano con il PIN della ricercatrice. L'area ricercatore si apre tenendo premuto il cronometro per 2 secondi, poi chiede il PIN. Per cancellare tutti i dati serve anche una parola di sicurezza; prima della cancellazione viene scaricato un backup.
 
 - **Risultati / Archivio:** elenco delle prove per sessione, con filtri, download del CSV di una prova, di una sessione o di tutto l'archivio, e download dell'audio registrato.
 - **Impostazioni:** nome del bambino e della ricercatrice (salvati solo sull'iPad, mai nel codice né nei dati), monetine delle volte precedenti, font, separatore CSV (virgola o punto e virgola, per Excel italiano), durata massima della sessione, suoni, musica.
