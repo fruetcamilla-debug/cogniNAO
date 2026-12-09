@@ -29,25 +29,25 @@ Progetto di tesi magistrale in psicologia clinica (studio di caso su interazione
 
 - Un'unica pagina HTML, senza installazione e senza server. Funziona aperta da file o pubblicata come sito statico.
 - Interfaccia in italiano, blu, con font pensati per la lettura (Lexend, Atkinson Hyperlegible, OpenDyslexic), scelta dal pannello del terapeuta.
-- Il robot NAO è rappresentato da una mascotte che parla (sintesi vocale italiana del browser), dà feedback positivi e sblocca nuove azioni con le monetine.
+- Il robot NAO è rappresentato da una mascotte che non parla: i messaggi sono solo testo sullo schermo. La mascotte dà feedback positivi e sblocca nuove azioni con le monetine.
+- Musica di sottofondo in "Attraversa la strada" e "Aiuta NAO", e suono delle monetine (mp3 incorporati nel file).
 - Ogni gioco registra eventi con marcature temporali precise (`performance.now()`), esportabili in CSV.
-- Il terapeuta controlla l'app tramite un PIN: sblocco di "Aiuta NAO", fine sessione, accesso ai dati e impostazioni.
+- Il terapeuta controlla l'app tramite un PIN a 6 cifre: sblocco di "Aiuta NAO", fine sessione, accesso ai dati e area ricercatore. Nel codice c'è solo l'impronta SHA-256 del PIN, non il PIN.
 - Il bambino non vede mai dati, punteggi negativi o faccine punitive: il linguaggio è incoraggiante e i messaggi di errore sono neutri.
 
 ---
 
 ## Struttura del percorso
 
-Il percorso ha una schermata iniziale ("Ciao! Sono NAO") e tre aree.
+Il percorso ha una schermata iniziale ("Ciao! Sono NAO") e tre aree, da fare in ordine. Non c'è accesso libero ai singoli giochi.
 
 | Area | Contenuto | Sblocco |
 |---|---|---|
 | **Check-in** | Domande iniziali sul proprio stato | Obbligatorio all'inizio della sessione |
 | **Sezione 1 – Allenamento cognitivo** | I moduli 1, 2, 3, 4 in sequenza | Dopo il check-in |
 | **Sezione 2 – Aiuta NAO** | Modulo 5 (snake-path) | Sblocco con PIN del terapeuta, dopo la Sezione 1 |
-| **Sezione 3 – Scelta libera** | Il terapeuta sceglie un singolo modulo da far fare | Sempre disponibile dopo il check-in |
 
-A fine sezione compare la schermata "Bravissimo! Ora passa l'iPad a [ricercatrice]", con il pulsante **Scarica dati** per esportare il CSV della sezione.
+Alla fine di ogni gioco dell'allenamento cognitivo compare un messaggio: "Bravo! Hai completato con successo tutti i livelli!" oppure "Andiamo al prossimo gioco! Non hai completato tutti i livelli: non preoccuparti, ci riproverai la prossima volta!". A fine sessione c'è il pulsante **Scarica dati sessione**.
 
 Quando il bambino completa un modulo, il successivo parte con una breve spiegazione di NAO e una prova di 10 secondi, poi la schermata "Ora si inizia!" in cui il bambino tocca lo schermo per partire.
 
@@ -118,18 +118,18 @@ Ogni risposta produce una riga di telemetria con il valore da 1 a 5. Le etichett
 
 - Ogni gioco completato dà monetine. Il totale dipende da: un bonus base per il gioco, l'accuratezza e un bonus per ogni livello completato. Il check-in dà 20 monetine.
 - Le monetine si accumulano nel **salvadanaio** di NAO, con il totale nella barra in basso.
-- Ogni 500 monetine si sbloccano nuove azioni di NAO (saluta, balla, salta, piroetta, canta, …). Le azioni bloccate mostrano il lucchetto e la soglia.
+- Le monetine si salvano volta per volta (grafico nel salvadanaio, tabella nella pagina Risultati). Le volte fatte prima di questa versione (155 e 285) sono in `CONFIG.pastCoins` e si possono correggere nell'area ricercatore.
+- Mosse di NAO, solo azioni che il robot vero sa fare: Saluta (100), Macarena (300), Occhi color arcobaleno (500), poi ogni 500 monetine: Riconosce gli animali, Ti tocca la spalla, Chitarra, Stella stellina, Michael Jackson, Calcia un pallone, Posa di Spiderman con suono. Le azioni bloccate mostrano il lucchetto e la soglia.
 - Suono "cling!" e animazione delle monetine al guadagno.
 
 ---
 
 ## Pannello del terapeuta
 
-Accessibile dalla barra in basso con PIN (default `1234`, cambiabile nelle impostazioni).
+Accessibile dalla barra in basso con il PIN. L'area ricercatore si apre tenendo premuto il cronometro per 2 secondi, poi chiede il PIN. Per cancellare tutti i dati serve anche una parola di sicurezza; prima della cancellazione viene scaricato un backup.
 
 - **Risultati / Archivio:** elenco delle prove per sessione, con filtri, download del CSV di una prova, di una sessione o di tutto l'archivio, e download dell'audio registrato.
-- **Scelta libera:** far fare al bambino un singolo modulo a scelta.
-- **Impostazioni:** font, voce del robot (scelta tra le voci italiane del dispositivo), separatore CSV (virgola o punto e virgola, per Excel italiano), durata massima della sessione, suoni, PIN.
+- **Impostazioni:** nome del bambino e della ricercatrice (salvati solo sull'iPad, mai nel codice né nei dati), monetine delle volte precedenti, font, separatore CSV (virgola o punto e virgola, per Excel italiano), durata massima della sessione, suoni, musica.
 - **Sblocco "Aiuta NAO"** e **Concludi sessione** richiedono il PIN.
 
 ---
@@ -150,7 +150,7 @@ Il tempo di risposta (`rt_ms`) e gli eventi sono calcolati con `performance.now(
 - I file esportati hanno nomi del tipo `P01_sezione1_allenamento_cognitivo_S03.csv`.
 
 ### Esportazioni
-- **CSV di sezione:** scaricato a fine sezione (Sezione 1, Sezione 2, o modulo della Scelta libera).
+- **CSV di sezione:** scaricato a fine sezione (Sezione 1 o Sezione 2).
 - **CSV di archivio:** tutte le prove, con filtri.
 - **CSV telemetria completa:** tutti gli eventi.
 - **Audio** delle risposte "Vuoi parlarne?" in formato del browser.
@@ -169,7 +169,7 @@ I dati restano sul dispositivo finché non vengono esportati. Svuotare i dati de
 ## Uso e installazione
 
 ### Uso locale (consigliato per le sessioni)
-1. Aprire `nao_cognilab.html` in Chrome o Safari.
+1. Aprire `index.html` in Chrome o Safari.
 2. Il microfono (registrazione e trascrizione) richiede una pagina servita in HTTPS: in locale funziona solo dove il browser lo permette. Per le sessioni con registrazione usare la versione pubblicata in HTTPS.
 
 ### Pubblicazione statica (Cloudflare Pages)
@@ -193,15 +193,14 @@ Tutte le impostazioni principali sono nell'oggetto `CONFIG` all'inizio dello scr
 
 | Chiave | Significato | Default |
 |---|---|---|
-| `childName` | Nome mostrato sullo schermo (mai nei dati) | – |
 | `participantCode` | Codice pseudonimo usato nei dati | `P01` |
-| `researcherName` | Nome di chi riceve l'iPad a fine sezione | – |
+| `pastCoins` | Monetine delle volte fatte prima di questa versione | `[155, 285]` |
 | `sessionMinutes` | Durata massima della sessione (0 = nessun limite) | `30` |
 | `masteryThreshold` | Soglia di accuratezza per passare di livello | `0.80` |
 | `practiceMs` | Durata della prova iniziale | `10000` |
 | `gng`, `frog`, `track`, `search`, `snake` | Parametri dei moduli (durate, livelli, velocità, griglie) | vedi codice |
 
-Le monetine sono definite in `COINS`, le azioni di NAO in `NAO_MOVES`. Il PIN predefinito è in `Settings.pin`.
+Le monetine sono definite in `COINS`, le azioni di NAO in `NAO_MOVES`. PIN e parola di cancellazione sono salvati come impronte SHA-256 (`PIN_HASH`, `WIPE_HASH`).
 
 ---
 
@@ -212,7 +211,7 @@ Il file è unico (HTML + CSS + JavaScript). Lo script è diviso in sezioni numer
 | Sezione | Contenuto |
 |---|---|
 | 1–4 | Configurazione, stato, utilità |
-| `Settings`, `Voice`, `Sfx` | Impostazioni, sintesi vocale, suoni |
+| `Settings`, `Sfx`, `Music` | Impostazioni, suoni, musica dei giochi |
 | `Study`, `Telemetry` | Sessioni, eventi, CSV |
 | `Progress`, `Coins` | Sblocchi e monetine |
 | `runGNG`, `runFrog`, `runTrack`, `runSearch`, `runSnake` | I cinque moduli |
@@ -228,7 +227,7 @@ Nel codice, i commenti in italiano spiegano ogni parte.
 ## Note tecniche e limiti
 
 - **Font incorporati:** Lexend, Atkinson Hyperlegible e OpenDyslexic sono inclusi in forma base64, quindi l'app funziona anche offline. Le licenze sono OFL (SIL Open Font License).
-- **Voce:** dipende dalle voci italiane installate sul dispositivo (Web Speech API). Su alcuni dispositivi la voce più naturale va scelta nelle impostazioni.
+- **Nessuna voce:** l'app non usa la sintesi vocale.
 - **Riconoscimento vocale:** usa `webkitSpeechRecognition` (Chrome, Safari). Su browser che non lo supportano la trascrizione non viene salvata, ma l'audio sì.
 - **Registrazione:** `MediaRecorder` richiede HTTPS (o localhost).
 - **Archiviazione locale:** i dati sono legati al browser e al dispositivo. Non c'è sincronizzazione tra dispositivi: per consolidare i dati, esportare i CSV a ogni sessione.
@@ -237,13 +236,22 @@ Nel codice, i commenti in italiano spiegano ogni parte.
 
 ---
 
+## Protezione e invio dei dati
+
+- **App protetta da codice.** `index.html` contiene l'app cifrata (AES-GCM 256, chiave da PBKDF2-SHA256 con 600.000 iterazioni). Senza il codice si vede solo il tastierino: né il gioco né il suo codice. Il file in chiaro **non va mai caricato** nel repository. Per rigenerare `index.html` dopo una modifica: `node strumenti/proteggi.mjs <app_in_chiaro.html> <codice> index.html`. Il codice non va scritto nel repository.
+- **Invio cifrato a fine sessione.** A ogni fine sessione (anche per tempo scaduto) l'app cifra sull'iPad il CSV della sessione con la chiave pubblica della ricercatrice (RSA-OAEP 3072 + AES-GCM 256) e lo manda a uno script Google Apps Script sul suo account, che lo inoltra alla sua Gmail come allegato `.naolab`. Né Google né la casella di posta possono leggerlo. Se manca internet, la sessione resta da inviare e l'app riprova all'apertura successiva.
+- **Aprire i dati.** I file `.naolab` si aprono con la pagina offline "Decifra dati NAO" e la chiave privata (protetta da passphrase), che restano solo sul computer della ricercatrice.
+- Indirizzo dello script e chiave pubblica: `CONFIG.sendUrl` e `CONFIG.publicKey`, oppure nell'area ricercatore.
+
+---
+
 ## Prima di mettere il progetto su GitHub
 
 Il codice attuale contiene dati da proteggere. Prima di qualsiasi push:
 
 1. **Rendere il repository privato.** Anche con il solo codice, il nome del bambino è nel file.
-2. **Sostituire il nome del bambino** in `CONFIG.childName` con un valore neutro (per esempio `"Bambino"`), oppure lasciarlo solo sul dispositivo di sessione.
-3. **Cambiare il PIN predefinito** `1234` in `Settings.pin`.
+2. **Il nome del bambino non va mai nel codice:** si inserisce nell'area ricercatore e resta solo sull'iPad.
+3. **Il PIN non va mai scritto in chiaro** nel codice né nel README: nel codice c'è solo la sua impronta.
 4. **Non committare mai** CSV, file audio, esportazioni o l'archivio del browser.
 5. Aggiungere un `.gitignore` con `*.csv`, `*.webm`, `*.mp4`, `*.zip` (se contiene dati), `*.log`.
 6. Verificare con `grep -i` che nel repository non compaiano il nome del bambino né altri dati personali prima del primo commit.
@@ -252,7 +260,7 @@ Per la pubblicazione su GitHub con questa struttura:
 ```
 nao-cognilab/
 ├── README.md
-├── index.html          (copia di nao_cognilab.html)
+├── index.html
 ├── manifest.webmanifest
 ├── icon-180.png
 ├── icon-512.png
@@ -265,12 +273,11 @@ nao-cognilab/
 
 ## Stato del progetto
 
-Versione attuale: sezioni 1–2 complete, scelta libera, check-in emotivo con registrazione, monetine e NAO, sessioni con limite di tempo, anonimizzazione dei dati, esportazione CSV, archivio in app.
+Versione attuale: sezioni 1–2 complete (la Home ha solo check-in, allenamento cognitivo e Aiuta NAO, in ordine), check-in emotivo con registrazione, monetine e NAO, sessioni con limite di tempo, anonimizzazione dei dati, esportazione CSV, archivio in app.
 
 Da fare:
 - Verificare il pacchetto Cloudflare su dispositivo reale (iPad e Mac).
 - Confermare con la ricercatrice le formulazioni del check-in e la soglia di accuratezza.
-- Decidere se aggiungere il PIN anche alla Scelta libera.
 - Predisporre il modulo di consenso informato per la registrazione vocale.
 
 ---
