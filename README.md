@@ -12,7 +12,7 @@ Progetto di tesi magistrale in psicologia clinica (studio di caso su interazione
 
 1. [Cosa fa l'app](#cosa-fa-lapp)
 2. [Struttura del percorso](#struttura-del-percorso)
-3. [I cinque moduli](#i-cinque-moduli)
+3. [Aree e rotazione dei giochi](#aree-e-rotazione-dei-giochi) · [I cinque moduli originali](#i-cinque-moduli-originali)
 4. [Check-in emotivo](#check-in-emotivo)
 5. [Monetine e NAO](#monetine-e-nao)
 6. [Pannello del terapeuta](#pannello-del-terapeuta)
@@ -44,7 +44,7 @@ Il percorso ha una schermata iniziale ("Ciao! Sono NAO") e tre aree, da fare in 
 | Area | Contenuto | Sblocco |
 |---|---|---|
 | **Check-in** | Domande iniziali sul proprio stato | Obbligatorio all'inizio della sessione |
-| **Sezione 1 – Allenamento cognitivo** | I moduli 1, 2, 3, 4 in sequenza | Dopo il check-in |
+| **Sezione 1 – Allenamento cognitivo** | 4 giochi, uno per area, che cambiano a ogni sessione (vedi sotto) | Dopo il check-in |
 | **Sezione 2 – Aiuta NAO** | Modulo 5 (snake-path) | Sblocco con PIN del terapeuta, dopo la Sezione 1 |
 
 Alla fine di ogni gioco dell'allenamento cognitivo compare un messaggio: "Bravo! Hai completato con successo tutti i livelli!" oppure "Andiamo al prossimo gioco! Non hai completato tutti i livelli: non preoccuparti, ci riproverai la prossima volta!". A fine sessione c'è il pulsante **Scarica dati sessione**.
@@ -55,12 +55,38 @@ Quando il bambino completa un modulo, il successivo parte con una breve spiegazi
 
 - Una sessione inizia al primo gioco e ha un numero progressivo (S01, S02, …).
 - Durata massima configurabile (default 30 minuti). Allo scadere la sessione si chiude da sola.
-- La sessione si può chiudere anche a mano con il pulsante **Concludi sessione** (richiede PIN).
+- La sessione si può chiudere anche a mano con il pulsante **Concludi sessione** (codice a 4 cifre).
 - Alla chiusura il progresso del bambino viene azzerato e la home torna allo stato iniziale. I dati restano nell'archivio.
 
 ---
 
-## I cinque moduli
+## Aree e rotazione dei giochi
+
+L'allenamento cognitivo ha 12 giochi divisi in 4 aree. In ogni sessione il bambino fa un gioco per area (4 giochi). Il gioco di ogni area cambia a rotazione (1°, 2°, 3°) e l'ordine delle aree si sposta di una posizione a ogni sessione. I giochi della sessione vengono fissati al check-in. La rotazione parte dalla prima sessione con questa versione, che propone solo giochi nuovi (il 2° di ogni area). Aiuta NAO resta il premio finale.
+
+| Area | Giochi |
+|---|---|
+| Autocontrollo | Fase iniziale (Go/No-Go) · Stop! · Aspetta il verde |
+| Attenzione selettiva | Ricerca visiva · Pesci nella corrente (Flanker) · Colori e parole (Stroop) |
+| Attenzione sostenuta e divisa | Occhio al puntatore · Sentinella (CPT) · Doppio compito (Stroop + inseguimento) |
+| Memoria e pianificazione | Attraversa la strada · Ricorda il percorso (Corsi) · NAO dice |
+
+### Giochi nuovi
+
+Tutti hanno 3 livelli di difficoltà crescente, una spiegazione di NAO e una prova di 10 secondi. Quando un livello non viene superato NAO usa frasi di incoraggiamento sempre diverse. Parametri in `LAB` nel codice.
+
+| Gioco | Compito | Durata | Livelli |
+|---|---|---|---|
+| Stop! | Toccare la rana; fermarsi se diventa una mano rossa (stop-signal, 25% stop) | 1:30 | Lo stop arriva dopo 100, 200, 300 ms |
+| Aspetta il verde | Aspettare il rosso, toccare appena diventa verde | 1:30 | Attesa più lunga e variabile; al 3° livello un giallo "trappola" |
+| Pesci nella corrente | Indicare dove guarda il pesce centrale (Flanker) | 1:30 | Più prove incongruenti, meno tempo |
+| Colori e parole | Dire se parola e colore coincidono (Stroop) | 1:30 | Dal quadrato colorato al colore dell'inchiostro, meno tempo |
+| Sentinella | Toccare solo la stella gialla (CPT) | 3:00 | Più veloce, con oggetti simili |
+| Doppio compito | Seguire la pallina con un dito e toccare "Uguale!" quando parola e colore coincidono | 1:30 | Pallina più veloce, parole più frequenti |
+| Ricorda il percorso | Ripetere la sequenza di caselle accese (Corsi) | 3:00 | Sequenze da 3, 4, 5 caselle |
+| NAO dice | Fare la mossa solo se NAO ha gli occhi verdi | 1:30 | Meno tempo per rispondere |
+
+## I cinque moduli originali
 
 Ogni modulo ha livelli. Per passare al livello successivo serve un'accuratezza di almeno l'80% (`masteryThreshold: 0.80`). Se il livello non viene superato, il bambino ripete lo stesso livello (sistema a checkpoint).
 
